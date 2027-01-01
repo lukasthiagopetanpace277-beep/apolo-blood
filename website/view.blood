@@ -1,0 +1,111 @@
+/// Apolo Blood website: all page layout and visual drawing are authored in Blood.
+namespace preview
+
+@derive(Copy)
+pub enum Msg { None }
+
+@derive(Copy)
+pub struct Model {}
+
+pub fn draw(_s: Model, mut v: ui.View<Msg>) {
+    v.scroll("apolo-page", ui.Box { w: .Fill, h: .Fill }, |mut v| {
+        v.col("page", ui.Box { w: .Fill, h: .Hug, gap: 22.0, pad: ui.Insets.xy(28.0, 24.0) }, |mut v| {
+            v.row("brand", ui.Box { w: .Fill, gap: 10.0 }, |mut v| {
+                v.label("A/")
+                v.text("APOLO BLOOD")
+                v.text("VIRTUALIZATION PLATFORM")
+            })
+            v.col("hero", ui.Box { w: .Fill, gap: 12.0 }, |mut v| {
+                v.label("PROJETO EM DESENVOLVIMENTO · ARQUITETURA 0.1")
+                v.text("Virtualize o impossível.")
+                v.text("Uma arquitetura modular para emulação de sistemas, hardware virtual e armazenamento esparso — do dispositivo móvel ao laboratório de computação.")
+                v.canvas("apolo-core-3d", ui.Size { w: 320.0, h: 250.0 }) { mut c, _t =>
+                    let orbit = ui.Color.srgb(76u8, 130u8, 160u8, 0.55)
+                    let cyan = ui.Color.srgb(104u8, 224u8, 208u8, 1.0)
+                    let blue = ui.Color.srgb(74u8, 117u8, 208u8, 1.0)
+                    let violet = ui.Color.srgb(123u8, 92u8, 190u8, 1.0)
+                    c.arc(ui.canvas.Pt.new(160.0, 125.0), 104.0, 0.0, std.f32.TAU, ui.canvas.StrokeStyle { width: 1.0, ink: orbit })
+                    c.arc(ui.canvas.Pt.new(160.0, 125.0), 88.0, 0.35, std.f32.TAU + 0.35, ui.canvas.StrokeStyle { width: 1.0, ink: orbit })
+                    let a = ui.canvas.Pt.new(88.0, 94.0)
+                    let b = ui.canvas.Pt.new(178.0, 94.0)
+                    let cc = ui.canvas.Pt.new(178.0, 184.0)
+                    let d = ui.canvas.Pt.new(88.0, 184.0)
+                    let e = ui.canvas.Pt.new(128.0, 48.0)
+                    let f = ui.canvas.Pt.new(218.0, 48.0)
+                    let g = ui.canvas.Pt.new(218.0, 138.0)
+                    c.tri_solid(e, f, b, blue, 0u32)
+                    c.tri_solid(e, b, a, blue, 0u32)
+                    c.tri_solid(b, f, g, violet, 0u32)
+                    c.tri_solid(b, g, cc, violet, 0u32)
+                    c.tri_solid(a, b, cc, cyan, 0u32)
+                    c.tri_solid(a, cc, d, cyan, 0u32)
+                    let edge = ui.canvas.StrokeStyle { width: 1.4, ink: cyan }
+                    c.line(a, b, edge)
+                    c.line(b, cc, edge)
+                    c.line(cc, d, edge)
+                    c.line(d, a, edge)
+                    c.line(a, e, edge)
+                    c.line(e, f, edge)
+                    c.line(f, g, edge)
+                    c.line(g, cc, edge)
+                    c.line(b, f, edge)
+                }
+                v.label("BLOOD + C + PYTHON  /  FORMATO NATIVO .AB2")
+                v.text("Explore a arquitetura abaixo.")
+            })
+            v.col("metrics", ui.Box { w: .Fill, gap: 8.0 }, |mut v| {
+                v.text("128 bit — endereçamento lógico")
+                v.text("27 QB* — capacidade lógica-alvo")
+                v.text(".ab2 — disco virtual esparso")
+                v.text("5+ — plataformas-alvo")
+                v.label("*Capacidade lógica pretendida. Não representa espaço físico disponível nem suporte universal dos controladores convidados.")
+            })
+            v.col("architecture", ui.Box { w: .Fill, gap: 12.0 }, |mut v| {
+                v.label("01 / ARQUITETURA")
+                v.text("Três linguagens. Uma plataforma.")
+                v.text("BLOOD — orquestração, ciclo de vida das VMs, políticas, configuração, CLI, SDK e APIs.")
+                v.text("C — motores nativos de armazenamento, memória, tradução de instruções e dispositivos virtuais.")
+                v.text("PYTHON — automação, validação de imagens, perfis, diagnósticos e benchmarks.")
+                v.text("SDK alvo: Windows · Linux · macOS · Android · iOS")
+            })
+            v.col("ab2", ui.Box { w: .Fill, gap: 12.0 }, |mut v| {
+                v.label("02 / AB2 STORAGE ENGINE")
+                v.text("O disco cresce quando precisa.")
+                v.text("O formato .ab2 separa capacidade lógica de ocupação física. Clusters são alocados sob demanda, sem reservar antecipadamente todo o tamanho declarado.")
+                v.text("THIN PROVISIONING — alocação física para dados materializados.")
+                v.text("MAPEAMENTO MULTINÍVEL — endereços lógicos amplos sem tabela integral residente em memória.")
+                v.text("INTEGRIDADE TRANSACIONAL — journal, checksums e recuperação de metadados.")
+                v.text("A alocação sob demanda não garante espaço físico para escritas futuras.")
+            })
+            v.col("hardware", ui.Box { w: .Fill, gap: 12.0 }, |mut v| {
+                v.label("03 / VIRTUAL HARDWARE")
+                v.text("CPU & MEMÓRIA — tradução multiarquitetura, vCPUs, RAM virtual e NVDIMM.")
+                v.text("STORAGE & BUSES — discos AB2, NVMe, SATA, SCSI, PCIe e VirtIO.")
+                v.text("VÍDEO & ÁUDIO — dispositivos gráficos e de áudio virtuais.")
+                v.text("REDE & PERIFÉRICOS — interfaces virtuais, switches isolados e entrada.")
+                v.text("FIRMWARE — BIOS e UEFI.")
+                v.text("HOST ADAPTERS — integração respeitando os limites de cada plataforma.")
+            })
+            v.col("roadmap", ui.Box { w: .Fill, gap: 12.0 }, |mut v| {
+                v.label("04 / ROADMAP")
+                v.text("Primeiro, a fundação.")
+                v.text("01 — Blood Core + AB2: contratos, formato, mapeamento e testes de integridade.")
+                v.text("02 — Memory Engine: paginação e backing sob demanda.")
+                v.text("03 — CPU Engine: primeira ISA e execução de convidado.")
+                v.text("04 — Device Engine + SDK: dispositivos virtuais e integração por host.")
+                v.label("As etapas são planejadas; não representam funcionalidades já concluídas.")
+            })
+            v.col("closing", ui.Box { w: .Fill, gap: 10.0 }, |mut v| {
+                v.label("BUILD THE FOUNDATION")
+                v.text("O próximo sistema começa aqui.")
+                v.text("Acompanhe a implementação e consulte o código-fonte no GitHub:")
+                v.text("github.com/lukasthiagopetanpace277-beep/apolo-blood")
+                v.label("APOLO BLOOD · 2027")
+            })
+        })
+    })
+}
+
+pub fn on(_s: mut Model, move _msg: Msg, move cmds: ui.Cmds<Msg>) -> ui.Cmds<Msg> {
+    move cmds
+}
