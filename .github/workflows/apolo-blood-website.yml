@@ -20,6 +20,16 @@ jobs:
           repository: anomalyco/blood
           ref: 36934a022256154f0ad5e3448a1e0b7955097c0c
           path: blood-src
+          sparse-checkout: |
+            std
+            pkg/verify
+            pkg/abi
+            pkg/color
+            pkg/gpu
+            pkg/motion
+            pkg/ui
+            tools/ui-preview/frame.blood
+          sparse-checkout-cone-mode: true
       - name: Install pinned Blood compiler
         uses: anomalyco/blood/.github/actions/setup-blood@36934a022256154f0ad5e3448a1e0b7955097c0c
         with:
