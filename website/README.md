@@ -15,7 +15,7 @@ A biblioteca oficial `ui.web` fornece o host WebAssembly e a camada de acessibil
 
 ## Toolchain
 
-O CI usa o compilador Blood 0.0.28, com as fontes de `pkg/ui` fixadas no commit `36934a0` do repositório oficial.
+O CI usa o compilador Blood 0.0.28, com as fontes de `pkg/ui` fixadas no commit de lançamento `c3b7430` do repositório oficial, compatível com o compilador.
 
 ## Build local
 
