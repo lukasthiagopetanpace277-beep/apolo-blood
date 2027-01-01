@@ -1,25 +1,9 @@
 Package {
-    name: "apolo_site"
+    name: "preview"
     src: "."
-    entry: "apolo_site.main"
-    caps: [.Fs, .Stdio]
-    test_caps: []
     deps: [
-        Dep {
-            name: "web"
-            source: .Git {
-                url: "https://github.com/anomalyco/blood-web.git"
-                rev: "8c85c3e72a82c64792a0ede1a312526b9948f596"
-                path: "pkg/web"
-            }
-        }
-        Dep {
-            name: "web.build"
-            source: .Git {
-                url: "https://github.com/anomalyco/blood-web.git"
-                rev: "8c85c3e72a82c64792a0ede1a312526b9948f596"
-                path: "pkg/web/build"
-            }
-        }
+        Dep { name: "ui", source: .Path { path: "../ui" }, allow_ffi: true },
+        Dep { name: "ui.web", source: .Path { path: "../ui/web" } },
     ]
+    ffi: Ffi { symbols: ["open_surface", "close_surface", "step_surface", "edit_surface", "read_surface_*"] }
 }
