@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: anomalyco/blood
-          ref: 36934a022256154f0ad5e3448a1e0b7955097c0c
+          ref: c3b7430d145ebedb7248e0b92a86780d14c8c211
           path: blood-src
           sparse-checkout: |
             std
@@ -31,7 +31,7 @@ jobs:
             tools/ui-preview/frame.blood
           sparse-checkout-cone-mode: true
       - name: Install pinned Blood compiler
-        uses: anomalyco/blood/.github/actions/setup-blood@36934a022256154f0ad5e3448a1e0b7955097c0c
+        uses: anomalyco/blood/.github/actions/setup-blood@c3b7430d145ebedb7248e0b92a86780d14c8c211
         with:
           version: 0.0.28
       - name: Check compiler
