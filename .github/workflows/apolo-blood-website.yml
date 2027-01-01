@@ -22,6 +22,8 @@ jobs:
           path: blood-src
       - name: Install pinned Blood compiler
         uses: anomalyco/blood/.github/actions/setup-blood@36934a022256154f0ad5e3448a1e0b7955097c0c
+        with:
+          version: 0.0.28
       - name: Check compiler
         run: blood --version
       - name: Compile Apolo Blood UI to WebAssembly
