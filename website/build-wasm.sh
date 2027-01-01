@@ -31,7 +31,15 @@ cp "$BLOOD_SRC/tools/ui-preview/frame.blood" "$STAGE/pkg/preview/frame.blood"
   blood --db db load .
   blood --db db build preview --cdylib --target wasm32-unknown-unknown -o "$OUT/surface.wasm"
 )
-cp "$BLOOD_SRC/pkg/ui/web/js/"{abi.js,trap.js,host.js,window.js,render.js,editor.js,viewport.js,touch.js} "$OUT/"
+# Copy only runtime modules present in the pinned official Blood revision.
+WEB_JS="$BLOOD_SRC/pkg/ui/web/js"
+for module in abi.js trap.js host.js window.js render.js editor.js; do
+  if [ ! -s "$WEB_JS/$module" ]; then
+    echo "Missing required official Blood web module: $WEB_JS/$module" >&2
+    exit 1
+  fi
+  install -m 0644 "$WEB_JS/$module" "$OUT/$module"
+done
 cp "$BLOOD_SRC/pkg/ui/linux/shaders.wgsl.inc" "$OUT/ui.wgsl"
 # Browser bootstrap is generated into the build output, never stored as source.
 cat > "$OUT/index.html" <<'EOF'
