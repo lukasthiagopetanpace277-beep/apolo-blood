@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Apolo Blood — arquitetura modular para emulação, virtualização e armazenamento virtual esparso AB2.">
+  <title>Apolo Blood — Virtualização sem fronteiras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Apolo Blood, início">
+      <span class="brand-mark">A<span>/</span></span>
+      <span>APOLO <b>BLOOD</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#arquitetura">Arquitetura</a>
+      <a href="#ab2">Disco AB2</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+    <a class="nav-cta" href="https://github.com/lukasthiagopetanpace277-beep/apolo-blood" target="_blank" rel="noreferrer">Ver no GitHub <span>↗</span></a>
+    <button class="menu-toggle" aria-label="Abrir navegação" aria-expanded="false">☰</button>
+  </header>
+
+  <main id="top">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> PROJETO EM DESENVOLVIMENTO <i>•</i> ARQUITETURA 0.1</div>
+        <h1>Virtualize o<br><em>impossível.</em></h1>
+        <p class="hero-lede">Uma arquitetura modular para emulação de sistemas, hardware virtual e armazenamento esparso — do dispositivo móvel ao laboratório de computação.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/lukasthiagopetanpace277-beep/apolo-blood" target="_blank" rel="noreferrer">Explorar repositório <span>↗</span></a>
+          <a class="button button-quiet" href="#arquitetura">Conhecer a arquitetura <span>↓</span></a>
+        </div>
+        <div class="hero-meta"><span class="meta-dot"></span> BLOOD + C + PYTHON <span class="meta-divider">/</span> FORMATO NATIVO .AB2</div>
+      </div>
+      <div class="hero-visual" aria-label="Visualização 3D abstrata do núcleo modular Apolo Blood">
+        <canvas id="core-canvas" aria-hidden="true"></canvas>
+        <div class="visual-ring ring-one"></div><div class="visual-ring ring-two"></div>
+        <div class="visual-label label-top"><span>CORE / 001</span><b>ORCHESTRATION</b></div>
+        <div class="visual-label label-bottom"><span>STORAGE ENGINE</span><b>.AB2 // SPARSE</b></div>
+        <div class="visual-cross cross-one">+</div><div class="visual-cross cross-two">+</div>
+      </div>
+      <div class="hero-index"><span>01</span><span>MODULAR SYSTEMS</span><span>2027</span></div>
+    </section>
+
+    <section class="metrics section-wrap" aria-label="Princípios do projeto">
+      <div><strong>128<span>bit</span></strong><small>REPRESENTAÇÃO LÓGICA</small></div>
+      <div><strong>27 <span>QB*</span></strong><small>ALVO DE CAPACIDADE LÓGICA</small></div>
+      <div><strong>.ab2</strong><small>DISCO VIRTUAL ESPARSO</small></div>
+      <div><strong>5<span>+</span></strong><small>FAMÍLIAS DE PLATAFORMAS</small></div>
+      <p>*Capacidade lógica-alvo. Não representa capacidade física executável ou armazenável.</p>
+    </section>
+
+    <section class="content-section section-wrap" id="arquitetura">
+      <div class="section-heading">
+        <div><div class="eyebrow">01 / ARQUITETURA</div><h2>Três linguagens.<br><em>Uma plataforma.</em></h2></div>
+        <p>Cada tecnologia tem uma responsabilidade clara. O resultado é uma base que pode evoluir sem misturar a lógica de controle com os caminhos críticos de execução.</p>
+      </div>
+      <div class="architecture-grid">
+        <article class="architecture-card card-blood"><div class="card-top"><span>01 — CONTROL PLANE</span><span class="card-symbol">B/</span></div><h3>Blood</h3><p>Orquestração, ciclo de vida das VMs, políticas, configuração e APIs públicas.</p><div class="card-tags"><span>CORE</span><span>CLI</span><span>SDK</span></div></article>
+        <article class="architecture-card card-c"><div class="card-top"><span>02 — DATA PLANE</span><span class="card-symbol">C·</span></div><h3>C</h3><p>Motores nativos de armazenamento, memória, tradução de instruções e dispositivos virtuais.</p><div class="card-tags"><span>AB2</span><span>MEMORY</span><span>CPU</span></div></article>
+        <article class="architecture-card card-python"><div class="card-top"><span>03 — TOOLING</span><span class="card-symbol">Py</span></div><h3>Python</h3><p>Automação, validação de imagens, perfis de máquinas, diagnósticos e benchmarks.</p><div class="card-tags"><span>TOOLS</span><span>TESTS</span><span>OPS</span></div></article>
+      </div>
+      <div class="platform-strip"><span>DESKTOP & MOBILE SDK</span><div><b>Windows</b><b>Linux</b><b>macOS</b><b>Android</b><b>iOS</b></div></div>
+    </section>
+
+    <section class="ab2-section" id="ab2">
+      <div class="section-wrap ab2-layout">
+        <div class="ab2-copy"><div class="eyebrow">02 / AB2 STORAGE ENGINE</div><h2>O disco cresce<br>quando <em>precisa.</em></h2><p>O formato .ab2 foi projetado para separar capacidade lógica de ocupação física. O sistema aloca clusters sob demanda, em vez de reservar antecipadamente todo o tamanho declarado.</p>
+          <ul class="feature-list"><li><span>↗</span><div><b>Thin provisioning</b><small>Alocação física somente para dados materializados.</small></div></li><li><span>⌘</span><div><b>Mapeamento multinível</b><small>Endereços lógicos amplos sem tabela integral residente em memória.</small></div></li><li><span>◈</span><div><b>Integridade transacional</b><small>Journal, checksums e recuperação planejados para proteger os metadados.</small></div></li></ul>
+        </div>
+        <div class="storage-panel">
+          <div class="panel-header"><span>AB2 / VIRTUAL DISK</span><span class="status"><i></i> MODELO CONCEITUAL</span></div>
+          <div class="disk-visual"><div class="disk-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="disk-center"><span>LOGICAL CAPACITY</span><strong>2 TB</strong><small>AB2 / THIN</small></div></div>
+          <div class="storage-stats"><div><small>VIRTUAL</small><b>2 TB</b></div><div><small>PHYSICAL</small><b>ON DEMAND</b></div><div><small>BLOCK</small><b>64 KB*</b></div></div>
+          <div class="panel-note">*Parâmetro ilustrativo do projeto, sujeito a validação de desempenho e integridade.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section section-wrap" id="recursos">
+      <div class="section-heading"><div><div class="eyebrow">03 / VIRTUAL HARDWARE</div><h2>Um laboratório<br><em>em cada camada.</em></h2></div><p>Os subsistemas serão desenvolvidos progressivamente, começando pelo armazenamento AB2 e pela fundação do runtime.</p></div>
+      <div class="capability-grid">
+        <article><span class="cap-icon">⌁</span><h3>CPU & memória</h3><p>Tradução multiarquitetura, vCPUs, RAM virtual e NVDIMM.</p><small>x86-64 · ARM64 · RISC-V</small></article>
+        <article><span class="cap-icon">▦</span><h3>Storage & buses</h3><p>Discos AB2, controladores e barramentos virtuais.</p><small>NVMe · SATA · SCSI · PCIe</small></article>
+        <article><span class="cap-icon">◉</span><h3>Vídeo & áudio</h3><p>Dispositivos gráficos e de áudio virtuais com backends do host.</p><small>2D FIRST · AUDIO</small></article>
+        <article><span class="cap-icon">⌘</span><h3>Rede & periféricos</h3><p>Interfaces virtuais, switches isolados e dispositivos de entrada.</p><small>VIRTIO-NET · E1000 · USB</small></article>
+        <article><span class="cap-icon">⏣</span><h3>Firmware</h3><p>Inicialização legada e moderna, com cadeia de confiança configurável.</p><small>SEABIOS · UEFI · SECURE BOOT</small></article>
+        <article><span class="cap-icon">⇄</span><h3>Host adapters</h3><p>Integração nativa respeitando os recursos e limites de cada plataforma.</p><small>DESKTOP · MOBILE</small></article>
+      </div>
+    </section>
+
+    <section class="roadmap-section" id="roadmap"><div class="section-wrap roadmap-layout"><div><div class="eyebrow">04 / ROADMAP</div><h2>Primeiro, a<br><em>fundação.</em></h2><p>O projeto está no estágio inicial. As etapas abaixo representam a sequência de engenharia, não funcionalidades já concluídas.</p></div><div class="roadmap-list"><div class="roadmap-item active"><span>01</span><div><b>Blood Core + AB2</b><small>Contratos, formato, mapeamento e testes de integridade</small></div><i>EM ANDAMENTO</i></div><div class="roadmap-item"><span>02</span><div><b>Memory Engine</b><small>Paginação e backing sob demanda</small></div><i>PLANEJADO</i></div><div class="roadmap-item"><span>03</span><div><b>CPU Engine</b><small>Primeira ISA e execução de convidado</small></div><i>PLANEJADO</i></div><div class="roadmap-item"><span>04</span><div><b>Device Engine + SDK</b><small>Dispositivos virtuais e integração por host</small></div><i>PLANEJADO</i></div></div></div></section>
+
+    <section class="closing-cta section-wrap"><div class="eyebrow">BUILD THE FOUNDATION</div><h2>O próximo sistema<br>começa <em>aqui.</em></h2><p>Acompanhe a implementação, consulte a arquitetura e contribua com a evolução do Apolo Blood.</p><a class="button button-primary" href="https://github.com/lukasthiagopetanpace277-beep/apolo-blood" target="_blank" rel="noreferrer">Acessar o GitHub <span>↗</span></a></section>
+  </main>
+  <footer class="footer section-wrap"><a class="brand" href="#top"><span class="brand-mark">A<span>/</span></span><span>APOLO <b>BLOOD</b></span></a><span>ARQUITETURA EXPERIMENTAL · 2027</span><a href="#top">VOLTAR AO TOPO ↑</a></footer>
+  <script src="./app.js"></script>
+</body>
+</html>
