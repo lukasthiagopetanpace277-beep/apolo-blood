@@ -50,12 +50,24 @@ cat > "$OUT/index.html" <<'EOF'
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b12">
 <title>Apolo Blood — Virtualização modular</title>
+<style>
+  * { box-sizing: border-box }
+  html, body { margin: 0; min-height: 100%; background: #080b12; color: #e8edf5; font: 15px/1.5 system-ui, sans-serif }
+  body { padding: 16px }
+  main { width: 100%; max-width: 960px; margin: 0 auto }
+  #surface { position: relative; width: 100%; min-height: 900px; overflow: hidden; background: #080b12; touch-action: pan-y }
+  #surface > canvas, #surface > #access { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+  #error { margin: 12px 0; padding: 12px; border: 1px solid #a33; border-radius: 8px; color: #ffb6b5; background: #301719; white-space: pre-wrap; overflow-wrap: anywhere }
+</style>
 </head>
 <body>
-<main id="surface" data-height="900" role="application" aria-label="Apolo Blood">
+<main>
+<div id="surface" data-height="900" role="application" aria-label="Apolo Blood">
 <canvas id="back" aria-hidden="true"></canvas>
 <canvas id="labels" aria-hidden="true"></canvas>
 <div id="access"></div>
+</div>
+<p id="error" role="alert" hidden></p>
 </main>
 <script type="module" src="host.js"></script>
 </body>
