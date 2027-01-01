@@ -1,0 +1,35 @@
+name: Apolo Blood website — Blood UI
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - ".github/workflows/apolo-blood-website.yml"
+permissions:
+  contents: read
+jobs:
+  build-blood-website:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Apolo Blood
+        uses: actions/checkout@v4
+      - name: Checkout official Blood UI toolchain sources
+        uses: actions/checkout@v4
+        with:
+          repository: anomalyco/blood
+          ref: 36934a022256154f0ad5e3448a1e0b7955097c0c
+          path: blood-src
+      - name: Install pinned Blood compiler
+        uses: anomalyco/blood/.github/actions/setup-blood@36934a022256154f0ad5e3448a1e0b7955097c0c
+      - name: Check compiler
+        run: blood --version
+      - name: Compile Apolo Blood UI to WebAssembly
+        run: bash website/build-wasm.sh "$GITHUB_WORKSPACE/blood-src"
+      - name: Upload website artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: apolo-blood-website
+          path: target/apolo-site/
+          if-no-files-found: error
+          retention-days: 14
