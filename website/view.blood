@@ -106,6 +106,6 @@ pub fn draw(_s: Model, mut v: ui.View<Msg>) {
     })
 }
 
-pub fn on(_s: mut Model, move _msg: Msg, move cmds: ui.Cmds<Msg>) -> ui.Cmds<Msg> {
+pub fn on(mut _s: Model, move _msg: Msg, move cmds: ui.Cmds<Msg>) -> ui.Cmds<Msg> {
     move cmds
 }
