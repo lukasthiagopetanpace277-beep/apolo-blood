@@ -13,6 +13,10 @@ A composição usa `ui.View`, `ui.Box`, `ui.Sizing`, `v.col`, `v.row`, `v.scroll
 
 A biblioteca oficial `ui.web` fornece o host WebAssembly e a camada de acessibilidade do navegador. O host injeta internamente apenas as regras estruturais necessárias para posicionar a superfície e os controles acessíveis; o projeto não mantém nem usa CSS para identidade visual, layout, 3D ou animações.
 
+## Toolchain
+
+O CI usa o compilador Blood 0.0.28, com as fontes de `pkg/ui` fixadas no commit `36934a0` do repositório oficial.
+
 ## Build local
 
 O script espera um checkout compatível do repositório oficial Blood no argumento:
